@@ -1,76 +1,48 @@
-# AI Task Router - Chatbot
+# AI Task Router Chatbot
 
-AI-powered chatbot for intelligent task routing and project management. Built with the Paperclip AI framework to automate software development workflows.
-
-## Overview
-
-This project provides an intelligent chatbot interface that routes tasks to the appropriate AI agents based on natural language input. It leverages the Paperclip AI control plane to orchestrate multi-agent workflows for automated software development.
+An AI-powered task routing system that intelligently assigns tasks to the most suitable agents based on keyword analysis and scoring.
 
 ## Features
 
-- **Intelligent Task Routing**: Automatically routes user requests to specialized AI agents
-- **Multi-Agent Orchestration**: Coordinates multiple AI agents for complex workflows
-- **Natural Language Interface**: Chat-based interaction for task creation and management
-- **Paperclip Integration**: Built on the Paperclip AI framework for agent management
+- **Smart Task Routing**: Automatically assigns tasks to the best agent based on keyword matching
+- **Agent Scoring**: Calculates agent suitability using weighted keyword scores
+- **Real-time Processing**: Frontend-based task analysis for instant agent selection
+- **Extensible Agent System**: Easy to add new agents with custom skill sets
+
+## How It Works
+
+1. User enters a task description (e.g., "Create a PR for issue #1")
+2. The system extracts keywords from the task
+3. Each agent gets scored based on matching skills
+4. The highest-scoring agent is selected for the task
+
+## Example
+
+| Task | Agent | Score |
+|------|-------|-------|
+| "Create a PR for issue #1" | Founding Engineer | 7 |
+| "Test the login page" | QA Engineer | 5 |
+| "Write a blog post" | Content Writer | 6 |
 
 ## Tech Stack
 
-- **Framework**: Paperclip AI
-- **Language**: TypeScript / JavaScript
-- **Architecture**: Control plane for AI-agent companies
+- React + Vite
+- Tailwind CSS
+- GitHub API Integration
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js (v18+)
-- pnpm package manager
-- Paperclip AI framework
-
-### Installation
-
 ```bash
-# Clone the repository
+# Clone the repo
 git clone https://github.com/Parth-4518/AI-task-router---chatbot.git
-cd AI-task-router---chatbot
 
 # Install dependencies
-pnpm install
+npm install
 
-# Start development server
-pnpm dev
+# Start dev server
+npm run dev
 ```
-
-## Usage
-
-1. Interact with the chatbot via the web interface
-2. Describe your task in natural language
-3. The AI router will assign the task to the appropriate agent
-4. Track progress and receive updates as the agent works
-
-## Project Structure
-
-```
-AI-task-router---chatbot/
-├── src/           # Source code
-├── docs/          # Documentation
-├── tests/         # Test suites
-└── README.md      # This file
-```
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit issues and pull requests.
 
 ## License
 
-This project is licensed under the MIT License.
-
-## Author
-
-- **Parth Brid** - [GitHub](https://github.com/Parth-4518)
-
-## Acknowledgments
-
-- Built with [Paperclip AI](https://github.com/paperclipai/paperclip) framework
-- Inspired by autonomous AI agent orchestration patterns
+MIT
