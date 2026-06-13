@@ -41,6 +41,30 @@ pnpm install
 pnpm dev
 ```
 
+### Environment Setup
+
+Create a `.env` file in the root directory:
+
+```env
+# Server Configuration
+PORT=3000
+NODE_ENV=development
+
+# Paperclip AI Configuration
+PAPERCLIP_API_KEY=your_paperclip_api_key
+PAPERCLIP_COMPANY_ID=your_company_id
+
+# AI Provider API Keys
+OPENAI_API_KEY=your_openai_key
+ANTHROPIC_API_KEY=your_anthropic_key
+
+# Optional: Database
+DATABASE_URL=your_database_url
+
+# Optional: Logging
+LOG_LEVEL=info
+```
+
 ## Usage
 
 1. Interact with the chatbot via the web interface
@@ -48,19 +72,64 @@ pnpm dev
 3. The AI router will assign the task to the appropriate agent
 4. Track progress and receive updates as the agent works
 
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/chat` | Send a message to the chatbot |
+| GET | `/api/tasks` | List all routed tasks |
+| GET | `/api/tasks/:id` | Get task details |
+| POST | `/api/tasks` | Create a new task manually |
+| GET | `/api/agents` | List available agents |
+| GET | `/api/health` | Health check |
+
 ## Project Structure
 
 ```
 AI-task-router---chatbot/
-├── src/           # Source code
-├── docs/          # Documentation
-├── tests/         # Test suites
-└── README.md      # This file
+├── src/
+│   ├── components/    # React components
+│   ├── services/      # API services
+│   ├── utils/         # Utility functions
+│   └── types/         # TypeScript types
+├── docs/              # Documentation
+├── tests/             # Test suites
+├── .env.example       # Environment template
+└── README.md          # This file
+```
+
+## Testing
+
+```bash
+# Run unit tests
+pnpm test
+
+# Run with coverage
+pnpm run test:coverage
+
+# Run E2E tests
+pnpm run test:e2e
+```
+
+## Docker Setup (Optional)
+
+```bash
+# Build image
+docker build -t ai-task-router-chatbot .
+
+# Run container
+docker run -p 3000:3000 --env-file .env ai-task-router-chatbot
 ```
 
 ## Contributing
 
 Contributions are welcome! Please feel free to submit issues and pull requests.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
 ## License
 
